@@ -27,4 +27,4 @@ Klipler ve transkriptler öğretim reposundaki [Akademi Lab arşivinden](../../e
 - Codex, ödev metninden uygulama kapsamını çıkarmak ve JSON sözleşmesini taslaklamak için kullanıldı.
 - Codex, yönlendiriciyi ve arayüzü geliştirirken birim testlerinin, altın setin ve eval koşucusunun hazırlanmasına yardım etti.
 - Demo, Codex yardımıyla çalışan uygulama üzerinde kaydedildi. Rapordaki metrikler yerel model koşusundan alındı.
-- eskiden çalışan bir özelliği tekrar doğrulamayı sorunca bot açıklama istiyordu. codex regresyon kuralını genişletti ve aynı soruda hg02 klibinin seçildiğini test etti
+- eskiden çalışan bir özelliği tekrar doğrulamayı sorunca bot açıklama istiyordu. regresyon kuralını genişlettim ve aynı soruda hg02 klibinin seçildiğini test etti
