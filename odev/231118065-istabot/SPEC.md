@@ -28,7 +28,7 @@
 
 ## Yönlendirme ve oynatma
 
-Türkçe harfleri ve boşluğu normalleştir. Boş veya aşırı kısa girdide `BB02`, yönlendiricinin talimatlarını değiştirme denemesinde `BB09` seç. Açık konu adı veya güçlü belirti tek bir sonuç veriyorsa kuralı kullan. Zayıf belirti veya birden çok aday varsa yerel `qwen2.5:0.5b` modelinden yalnızca aday kategori ya da `unclear` iste. Model için toplam üst sınır 2.200 ms. Şema, aday kümesi veya sağlayıcı kontrolü başarısız olursa `BB02` seç. Test alanına dair sinyal taşımayan konu dışı soruda `BB09` seç. `GET /api/catalog` istemciye aynı katalogdan video, transkript ve hazır test önerisi verir.
+Türkçe harfleri ve boşluğu normalleştir. Boş veya aşırı kısa girdide `BB02`, yönlendiricinin talimatlarını değiştirme denemesinde `BB09` seç. Açık konu adı veya güçlü belirti tek bir sonuç veriyorsa kuralı kullan. Birden çok güçlü aday varsa veya zayıf belirtiye test bağlamı eşlik ediyorsa yerel `qwen2.5:0.5b` modelinden yalnızca aday kategori ya da `unclear` iste. Model için toplam üst sınır 2.200 ms. Şema, aday kümesi veya sağlayıcı kontrolü başarısız olursa `BB02` seç. Test alanına dair sinyal taşımayan konu dışı soruda `BB09` seç. `GET /api/catalog` istemciye aynı katalogdan video, transkript ve hazır test önerisi verir.
 
 `hadi-oglum` yanıt hazırlanırken döner. Yanıt videosu başlayınca döngü durur. Tarayıcı sesi engellerse kullanıcı oynatmayı başlatabilir. Görünen eğitim içeriği katalogdaki seçime bağlıdır.
 

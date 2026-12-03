@@ -22,6 +22,20 @@ test('kısa ve genel test sorularında modeli çağırmadan açıklama ister', a
   assert.equal((await ruleOnly('Test etmem lazım')).clip_id, 'BB02');
 });
 
+test('ortak sözcükler hava ve kargo takibi sorularını test konusu yapmaz', async () => {
+  let modelCalls = 0;
+  const route = createRouter({ choose: async () => {
+    modelCalls++;
+    return { category: 'sinir-deger' };
+  } });
+  for (const question of ['Bugün hava en az kaç derece olur?', 'Kargo siparişim nerede?']) {
+    const result = await route(question);
+    assert.equal(result.clip_id, 'BB09');
+    assert.equal(result.fallback, true);
+  }
+  assert.equal(modelCalls, 0);
+});
+
 test('modelin aday kümesindeki cevabını doğrular ve sözleşmeye göre döndürür', async () => {
   const route = createRouter({ choose: async (_query, candidates) => {
     assert.ok(candidates.some(item => item.category === 'sinir-deger'));

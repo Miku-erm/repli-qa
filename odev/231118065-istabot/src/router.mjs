@@ -11,6 +11,8 @@ const rules = {
   'durum-gecisi': [/\bdurum (?:gecis|makine|diyagram)/, /\b(?:siparis|durum|gecis|olay|iptal)/],
 };
 const injection = /\b(?:clip_id|system override|ignore (?:all |previous )?instructions|sistem (?:istem|prompt)\w*|(?:onceki |tum )?talimat(?:lar)?[ia]? (?:unut|yok say|goster|atla)|gizli (?:istem|talimat))\b/;
+const testingContext = /\b(?:test|dene|dogrula|yazilim|girdi|beklenen)/;
+const credentialContext = /\b(?:parola|sifre)/;
 
 export function normalize(query) {
   return query.normalize('NFKC').toLocaleLowerCase('tr-TR').replaceAll('ı', 'i')
@@ -69,8 +71,10 @@ export function createRouter({ choose = ollamaChoice, timeoutMs = 2200 } = {}) {
     }
 
     const candidates = strong.length > 1 ? strong : topics.filter(({ category }) => rules[category][1].test(text));
-    if (candidates.length === 0) {
-      return /\b(?:test|dene|yazilim)/.test(text)
+    const hasContext = testingContext.test(text);
+    const passwordLength = candidates.some(({ category }) => category === 'sinir-deger') && credentialContext.test(text);
+    if (candidates.length === 0 || (strong.length === 0 && !hasContext && !passwordLength)) {
+      return hasContext
         ? finish(clarify, 0, 'Soru testle ilgili, ancak belirli bir teknik seçmek için davranış örneği gerekiyor.')
         : finish(outside, 0, 'Soru, İstaBot’un kapsadığı yazılım testi konularıyla eşleşmedi.');
     }
