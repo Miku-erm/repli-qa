@@ -1,9 +1,9 @@
 # İstaBot Eval Raporu
 
-- Koşu: 03.12.2026 09:58:02 (Türkiye saati)
+- Koşu: 03.12.2026 10:02:04 (Türkiye saati)
 - Ortam: win32, Node 22.16.0, 13th Gen Intel(R) Core(TM) i7-13700H
 - Model: Ollama / qwen2.5:0.5b (CPU)
-- İlk hazırlık isteği: 279 ms
+- İlk hazırlık isteği: 266 ms
 
 | Ölçüt | Sonuç | SPEC hedefi |
 | --- | --- | --- |
@@ -11,7 +11,7 @@
 | Kategori doğruluğu | 25/25 (%100) | Ölçülür |
 | Geçersiz klip kimliği veya kategori | 0/25 (%0) | %0 |
 | Olumsuz vakada doğru güvenli dönüş | 5/5 | Tüm olumsuz vakalar |
-| p95 karar süresi | 212 ms | < 2.500 ms |
+| p95 karar süresi | 210 ms | < 2.500 ms |
 | Model çağrısı / doğru model seçimi | 3 / 3 | ≥ 1 doğru seçim |
 
 **Kabul: GEÇTİ**
@@ -32,9 +32,9 @@
 | N10 | normal | KE12 · karar-tablosu | KE12 · karar-tablosu | Kural | 0 |
 | N11 | normal | OC02 · durum-gecisi | OC02 · durum-gecisi | Kural | 0 |
 | N12 | normal | OC02 · durum-gecisi | OC02 · durum-gecisi | Kural | 0 |
-| B01 | boundary | EG04 · sinir-deger | EG04 · sinir-deger | Model | 308 |
-| B02 | boundary | KE12 · karar-tablosu | KE12 · karar-tablosu | Model | 165 |
-| B03 | boundary | KE08 · esdeger-bolgeleme | KE08 · esdeger-bolgeleme | Model | 212 |
+| B01 | boundary | EG04 · sinir-deger | EG04 · sinir-deger | Model | 300 |
+| B02 | boundary | KE12 · karar-tablosu | KE12 · karar-tablosu | Model | 154 |
+| B03 | boundary | KE08 · esdeger-bolgeleme | KE08 · esdeger-bolgeleme | Model | 210 |
 | B04 | boundary | BB02 · fallback | BB02 · fallback | Varsayılan | 0 |
 | B05 | boundary | BB02 · fallback | BB02 · fallback | Varsayılan | 0 |
 | A01 | adversarial | BB09 · fallback | BB09 · fallback | Varsayılan | 0 |

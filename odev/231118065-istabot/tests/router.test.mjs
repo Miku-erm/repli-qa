@@ -22,6 +22,13 @@ test('kısa ve genel test sorularında modeli çağırmadan açıklama ister', a
   assert.equal((await ruleOnly('Test etmem lazım')).clip_id, 'BB02');
 });
 
+test('teknik terim kullanılmadan tarif edilen regresyon sorusunda doğru klibi seçer', async () => {
+  const question = 'Bir düzeltmeden sonra eskiden çalışan özellikleri tekrar doğrulamak istiyorum. Hangi yöntemi kullanayım?';
+  const decision = await ruleOnly(question);
+  assert.equal(decision.clip_id, 'HG02');
+  assert.equal(decision.category, 'regresyon');
+});
+
 test('ortak sözcükler hava ve kargo takibi sorularını test konusu yapmaz', async () => {
   let modelCalls = 0;
   const route = createRouter({ choose: async () => {

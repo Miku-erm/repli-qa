@@ -5,7 +5,7 @@ const modelUrl = process.env.OLLAMA_URL || 'http://127.0.0.1:11434';
 const rules = {
   'sinir-deger': [/\b(?:sinir|esik) deger/, /\ben az\b|\ben cok\b|\b(?:minimum|maksimum|uzunluk|alt sinir|ust sinir)/],
   'esdeger-bolgeleme': [/\besdeger (?:bolge|sinif|partisyon)/, /\b(?:gruptan|gruplara|temsilci|araliklari ayir)/],
-  regresyon: [/\bregresyon\b|\bdaha once calisan\b/, /\b(?:eski akis|yeni surum|guncelleme|degisiklik)/],
+  regresyon: [/\bregresyon\b|\b(?:daha once|eskiden) calisan\b/, /\b(?:eski akis|yeni surum|guncelleme|degisiklik)/],
   'negatif-test': [/\bnegatif test|\byanlis parola|\bhata yolu/, /\b(?:gecersiz|hatali girdi|reddedil)/],
   'karar-tablosu': [/\bkarar tablosu|\btum kombinasyon/, /\b(?:kosul|kupon|uyelik|indirim)/],
   'durum-gecisi': [/\bdurum (?:gecis|makine|diyagram)/, /\b(?:siparis|durum|gecis|olay|iptal)/],
